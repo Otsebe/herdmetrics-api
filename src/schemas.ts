@@ -15,6 +15,12 @@ export const createHerd = z.strictObject({
   breed: z.enum(Breed),
 });
 
+export const updateHerd = z.strictObject({
+  name: z.string().trim().min(1).max(100).optional(),
+  breed: z.enum(Breed).optional(),
+});
+
+
 export const createAssessment = z.strictObject({
   feedType: z.enum(FeedType),
   herdSize,

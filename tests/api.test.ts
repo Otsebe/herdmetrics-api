@@ -92,6 +92,14 @@ describe("herds and assessments", () => {
     expect(history.body.total).toBe(2);
   });
 
+  it("renames a herd and rejects an empty name", async () => {
+  const id = await newHerd();
+  const res = await patch(`/api/herds/${id}`, { name: "Letlhakane cattle post" });
+  expect(res.status).toBe(200);
+  expect(res.body.name).toBe("Letlhakane cattle post");
+  await patch(`/api/herds/${id}`, { name: " " }).expect(400);
+});
+
   it("deletes a herd together with its assessments and actions", async () => {
     const id = await newHerd();
     await post(`/api/herds/${id}/assessments`, { feedType: "grazing", herdSize: 5 });

@@ -39,6 +39,7 @@ Open http://localhost:3000/health. You should see `{"status":"ok"}`.
 | POST | `/api/herds` | Add a herd | Yes |
 | GET | `/api/herds` | List herds, with `page` and `limit` | Yes |
 | GET | `/api/herds/:id` | One herd and its latest assessment | Yes |
+| PATCH | `/api/herds/:id` | Rename a herd | Yes |
 | DELETE | `/api/herds/:id` | Delete a herd and its data | Yes |
 | POST | `/api/herds/:id/assessments` | Calculate and save an assessment | Yes |
 | GET | `/api/herds/:id/assessments` | Assessment history | Yes |
@@ -97,7 +98,7 @@ Response:
 npm test
 ```
 
-The 16 tests run against a real PostgreSQL database. They use a separate one, `herdmetrics_test`, so your own data is safe.
+The 17 tests run against a real PostgreSQL database. They use a separate one, `herdmetrics_test`, so your own data is safe.
 
 ## Limitations
 

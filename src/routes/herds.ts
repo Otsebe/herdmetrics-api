@@ -2,7 +2,7 @@ import { Router } from "express";
 import { prisma } from "../db";
 import { calculateEmissions } from "../engine/calculations";
 import { HttpError } from "../errors";
-import { createAction, createAssessment, createHerd, idParams, pagination } from "../schemas";
+import { createAction, createAssessment, createHerd, idParams, pagination, updateHerd } from "../schemas";
 
 export const herds = Router();
 
@@ -38,6 +38,16 @@ herds.get("/:id", async (req, res) => {
     orderBy: { createdAt: "desc" },
   });
   res.json({ ...herd, latestAssessment });
+});
+
+herds.patch("/:id", async (req, res) => {
+  const herd = await findHerd(req.params);
+  const { name } = updateHerd.parse(req.body);
+  const updated = await prisma.herd.update({
+    where: { id: herd.id },
+    data: { name },
+  });
+  res.json(updated);
 });
 
 herds.delete("/:id", async (req, res) => {
