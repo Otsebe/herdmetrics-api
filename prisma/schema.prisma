@@ -1,0 +1,68 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Breed {
+  dairy_cow
+  beef_cattle
+  sheep
+  goat
+  buffalo
+}
+
+enum FeedType {
+  grazing
+  mixed
+  feedlot
+  crop_residue
+}
+
+enum ActionStatus {
+  PLANNED
+  COMPLETED
+}
+
+model Herd {
+  id          String       @id @default(uuid())
+  name        String
+  breed       Breed
+  createdAt   DateTime     @default(now())
+  assessments Assessment[]
+  actions     Action[]
+}
+
+/// One methane estimate. Herd size and feed are stored here because they change over time.
+model Assessment {
+  id                     String   @id @default(uuid())
+  herdId                 String
+  feedType               FeedType
+  herdSize               Int
+  entericPerAnimalAnnual Float
+  manurePerAnimalAnnual  Float
+  totalMonthlyKgCH4      Float
+  totalAnnualKgCH4       Float
+  totalAnnualTonnesCO2e  Float
+  createdAt              DateTime @default(now())
+  herd                   Herd     @relation(fields: [herdId], references: [id], onDelete: Cascade)
+
+  @@index([herdId, createdAt])
+}
+
+/// Belongs to the herd, not to an assessment, so a new assessment can never overwrite the plan.
+model Action {
+  id          String       @id @default(uuid())
+  herdId      String
+  title       String
+  status      ActionStatus @default(PLANNED)
+  createdAt   DateTime     @default(now())
+  completedAt DateTime?
+  herd        Herd         @relation(fields: [herdId], references: [id], onDelete: Cascade)
+
+  @@index([herdId, status])
+}

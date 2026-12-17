@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: herdmetrics-db
+    environment:
+      POSTGRES_USER: herdmetrics
+      POSTGRES_PASSWORD: herdmetrics
+      POSTGRES_DB: herdmetrics
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - herdmetrics-data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U herdmetrics"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  herdmetrics-data:
