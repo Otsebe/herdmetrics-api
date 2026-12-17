@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Otsebe/herdmetrics-api/actions/workflows/ci.yml/badge.svg)](https://github.com/Otsebe/herdmetrics-api/actions/workflows/ci.yml)
 
-A REST API that estimates a livestock herd's methane, saves each assessment, and tracks what the farmer plans to do about it. It uses the [HerdMetrics IPCC engine](https://github.com/Otsebe/herdmetrics-ipcc-engine), which powers an app that placed 3rd at the Ubuntu Connect 2026 Women Hackathon.
+A REST API that estimates a livestock herd's methane, saves each assessment, and tracks what the farmer plans to do about it. It uses the [HerdMetrics IPCC engine](https://github.com/Otsebe/herdmetrics-ipcc-engine), which powers an app that placed 3rd at the UbuntuNet Alliance Women Hackathon 2026.
 
 **Built with:** TypeScript, Node.js, Express 5, Prisma 7, PostgreSQL 16, Zod, Jest, Docker
 
